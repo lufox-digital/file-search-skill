@@ -1,5 +1,5 @@
 {
-  "description": "Points shell searches at the search tools — warns once per rule per session when grep/find is used where rg/fd or the Grep/Glob tools fit",
+  "description": "Points shell searches at the search tools — warns once per rule per session: find → the Glob tool or fd, recursive grep → sg (ast-grep) for structural patterns",
   "hooks": {
     "PreToolUse": [
       {

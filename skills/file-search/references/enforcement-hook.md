@@ -3,8 +3,8 @@
 
 # Enforcement Hook
 
-This skill's tool table — `rg` instead of `grep`, `fd` instead of `find`, `sg`
-for structural patterns — is an instruction, and instructions get skipped. The
+This skill's tool table — `fd` instead of `find`, `sg` for structural patterns —
+is an instruction, and instructions get skipped. The
 reminder that makes it stick **ships with this plugin**: `hooks/hooks.json`
 registers `scripts/pre_bash_search_nudge.py` as a `PreToolUse` hook on `Bash`.
 Installing the plugin installs it; there is no per-machine setup and no copy to

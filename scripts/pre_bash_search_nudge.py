@@ -8,8 +8,9 @@
 # ///
 """PreToolUse hook for Bash: point shell searches at the search tools.
 
-This skill's table — `rg` instead of `grep`/`grep -r`, `fd` instead of `find`,
-`sg` for structural patterns — is an instruction, and instructions get skipped.
+This skill's table — `fd` instead of `find`, `sg` for structural patterns — is
+an instruction, and instructions get skipped. Plain `grep` gets no reminder:
+`rg` showed no measured advantage over it.
 In the retro that produced this hook, Bash carried 63% of all tool calls while
 the dedicated Grep and Glob tools went unused.
 
