@@ -9,7 +9,7 @@ metadata:
   author: Lufox Digital GmbH
   version: "1.8.5"
   repository: https://github.com/lufox-digital/file-search-skill
-allowed-tools: Bash(rg:*) Bash(fd:*) Bash(sg:*) Bash(rga:*) Bash(tokei:*) Bash(scc:*) Bash(semgrep:*) Read Glob Grep
+allowed-tools: Bash(rg:*) Bash(grep:*) Bash(fd:*) Bash(sg:*) Bash(rga:*) Bash(tokei:*) Bash(scc:*) Bash(semgrep:*) Read Glob Grep
 ---
 
 # File Search Skill
@@ -20,7 +20,7 @@ Efficient CLI search tools for AI agents.
 
 | Task | Use | Instead of |
 |------|-----|------------|
-| Search text in code files | `rg` (ripgrep), or `grep` where it is ugrep | GNU `grep -r` |
+| Search text in code files | `rg` (ripgrep), or the Claude Code `grep` wrapper | plain `grep -r` |
 | Find files by name/path | `fd` | `find`, `ls -R` |
 | Structural/syntax-aware code search | `sg` (ast-grep) | regex hacks |
 | Apply rule packs (security/lint, taint) | `semgrep` | regex CI checks |
@@ -28,11 +28,11 @@ Efficient CLI search tools for AI agents.
 | Count lines of code by language | `tokei` | `cloc`, `wc -l` |
 | Code stats with complexity metrics | `scc` | `cloc`, `tokei` |
 
-**`grep` or `rg`:** where `grep --version` names ugrep (the Claude Code
-agent shell wraps `grep` in ugrep), `grep -r` already skips files that
-`.gitignore` excludes, and `rg` showed no measured advantage: use either.
-Where `grep` is GNU grep, use `rg`: GNU `grep -r` also searches ignored and
-vendored directories.
+**`grep` or `rg`:** where `type grep` shows a function that passes `--ignore-files`
+(the Claude Code agent shell wraps `grep` in ugrep that way), `grep -r`
+already skips files that `.gitignore` excludes, and `rg` showed no measured
+advantage: use either. Everywhere else use `rg`: a plain `grep -r`, GNU grep
+and a bare ugrep alike, also searches ignored and vendored directories.
 
 **Decision flow:** text → `rg` | structural → `sg` | rule packs →
 `semgrep` | filenames → `fd` | PDFs/archives → `rga` | LOC →
