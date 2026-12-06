@@ -48,7 +48,7 @@ Git hooks are auto-configured via `.envrc` (`git config core.hooksPath Build/hoo
 
 ## Rules
 
-1. **Use `rg` instead of a plain `grep`** for text search in source code. Where `type grep` shows a function that passes `--ignore-files` (the Claude Code agent shell), `grep` skips `.gitignore`d files too and either tool fits.
+1. **Use `rg` instead of a plain `grep`** for text search in source code. Where `type grep` shows a function that passes `--ignore-files` (the Claude Code agent shell), `grep` skips `.gitignore`d files too and either tool fits, except with `-z`, `-Z` or `--null`, which the function hands to the bare `grep`.
 2. **Use `fd` instead of `find`** for file discovery.
 3. **Use `rga` instead of `rg`** when searching non-code files (PDFs, Office docs, archives).
 4. **Use `sg` (ast-grep) instead of regex** when matching code structure.

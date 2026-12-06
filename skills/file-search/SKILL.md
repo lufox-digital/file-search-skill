@@ -28,11 +28,12 @@ Efficient CLI search tools for AI agents.
 | Count lines of code by language | `tokei` | `cloc`, `wc -l` |
 | Code stats with complexity metrics | `scc` | `cloc`, `tokei` |
 
-**`grep` or `rg`:** where `type grep` shows a function that passes `--ignore-files`
-(the Claude Code agent shell wraps `grep` in ugrep that way), `grep -r`
-already skips files that `.gitignore` excludes, and `rg` showed no measured
-advantage: use either. Everywhere else use `rg`: a plain `grep -r`, GNU grep
-and a bare ugrep alike, also searches ignored and vendored directories.
+**`grep` or `rg`:** in the Claude Code agent shell, `type grep` shows a
+function that runs ugrep with `--ignore-files`; there a `grep -r` skips
+files that `.gitignore` excludes, and `rg` showed no measured advantage, so
+either fits. The function hands some options (`-z`, `-Z`, `--null` among
+them) to the bare `grep`, which searches ignored and vendored directories.
+With those options, and in any other shell, use `rg`.
 
 **Decision flow:** text → `rg` | structural → `sg` | rule packs →
 `semgrep` | filenames → `fd` | PDFs/archives → `rga` | LOC →
