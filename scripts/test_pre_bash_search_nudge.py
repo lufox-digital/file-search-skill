@@ -120,6 +120,22 @@ def main() -> int:
                 f"  {'OK  ' if ok else 'FEHL'} {name:44} erwartet={want!s:12} erhalten={got}"
             )
 
+        # The model reads the reminder only through additionalContext of a
+        # PreToolUse hook; systemMessage reaches the user alone.
+        try:
+            fired = json.loads(run("grep -rn A src/", f"{sid}-ctx"))
+            hso = fired.get("hookSpecificOutput") or {}
+            ok = hso.get("hookEventName") == "PreToolUse" and "rg" in str(
+                hso.get("additionalContext", "")
+            )
+        except ValueError:
+            ok = False
+        fails += 0 if ok else 1
+        print(
+            f"  {'OK  ' if ok else 'FEHL'} {'Hinweis erreicht das Modell':44} "
+            f"erwartet=True         erhalten={ok}"
+        )
+
         # A path without a Python loader is named in an ImportError, not
         # dereferenced as a missing spec.
         try:

@@ -245,12 +245,20 @@ def main() -> int:
 
     nudges = first_per_session(detect(cmd), payload)
     if nudges:
+        text = (
+            "file-search: " + " ".join(nudges) + " (warned once per rule per session)"
+        )
+        # systemMessage is shown to the user only; the model reads the reminder
+        # through additionalContext. With systemMessage alone the reminder never
+        # reached the model: 285 displays, 0 occurrences in model requests.
         print(
             json.dumps(
                 {
-                    "systemMessage": "file-search: "
-                    + " ".join(nudges)
-                    + " (warned once per rule per session)",
+                    "systemMessage": text,
+                    "hookSpecificOutput": {
+                        "hookEventName": "PreToolUse",
+                        "additionalContext": text,
+                    },
                     "suppressOutput": True,
                 }
             )
