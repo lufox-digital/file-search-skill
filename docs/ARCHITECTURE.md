@@ -46,9 +46,8 @@ Detailed guides for each tool:
 
 1. Parts that are data rather than commands are removed: bodies of quoted heredocs, and the values of `--body`, `--message`, `--notes`, `--description`, `--title`, `--comment`, `-m`, `-F` and `-f field=` options. A command that then starts with `echo` or `printf` gets no message.
 2. **`find`** at the start of the command → reminder to use the Glob tool or `fd`.
-3. **Recursive grep** (`grep -r`/`-R`, at the start or after `|`, `&` or `;`) → reminder to use the Grep tool or `rg`, and `sg` for structural patterns.
-4. **Plain grep** at the start of the command → reminder to prefer the Grep tool or `rg`.
-5. The grep rules stay silent when the command names a structured file (`.json`, `.jsonl`, `.yaml`, `.yml`, `.toml`, `.xml`, `.csv`, `.tsv`); those belong to the data-tools plugin's gate. A `grep` behind a pipe that is not recursive is output filtering and gets no message.
+3. **Recursive grep** (`grep -r`/`-R`, at the start or after `|`, `&` or `;`) → reminder to use `sg` (ast-grep) for structural patterns.
+4. Plain `grep` gets no message: `rg` showed no measured advantage over it. The recursive-grep rule stays silent when the command names a structured file (`.json`, `.jsonl`, `.yaml`, `.yml`, `.toml`, `.xml`, `.csv`, `.tsv`); those belong to the data-tools plugin's gate.
 
 **Output.** When a rule fires for the first time in a session, the script prints one JSON object with `systemMessage` (the reminders, prefixed `file-search:`, shown to the user), the same text as `hookSpecificOutput.additionalContext` (read by the model) and `suppressOutput: true`; the command runs unchanged. Otherwise it prints nothing. The hook never denies a command. Every path exits 0.
 

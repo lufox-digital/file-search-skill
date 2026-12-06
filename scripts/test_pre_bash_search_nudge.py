@@ -21,8 +21,8 @@ HOOK = os.path.join(
 # (name, expected substring or None, command)
 CASES = [
     ("find nudgt auf Glob/fd", "fd", "find . -name '*.ts'"),
-    ("rekursives grep nudgt auf rg", "rg", "grep -rn TODO src/"),
-    ("einfaches grep nudgt", "Grep tool", "grep TODO notes.txt"),
+    ("rekursives grep nennt sg", "sg", "grep -rn TODO src/"),
+    ("einfaches grep nudgt nicht", None, "grep TODO notes.txt"),
     # A pipe into grep filters another command's output — that is not a search
     # over the tree and rg would not replace it.
     ("grep hinter einer Pipe nudgt nicht", None, "gh pr list | grep open"),
@@ -125,7 +125,7 @@ def main() -> int:
         try:
             fired = json.loads(run("grep -rn A src/", f"{sid}-ctx"))
             hso = fired.get("hookSpecificOutput") or {}
-            ok = hso.get("hookEventName") == "PreToolUse" and "rg" in str(
+            ok = hso.get("hookEventName") == "PreToolUse" and "sg" in str(
                 hso.get("additionalContext", "")
             )
         except ValueError:

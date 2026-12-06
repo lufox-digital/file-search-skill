@@ -57,7 +57,6 @@ OPTION_VALUES = (
 ECHOES_TEXT = re.compile(r"^\s*(echo|printf)\b")
 
 RECURSIVE_GREP = re.compile(r"(^|[|&;])\s*grep\s+-[a-zA-Z]*[rR]")
-PLAIN_GREP = re.compile(r"^\s*grep\s")
 FIND = re.compile(r"^\s*find\s")
 
 
@@ -81,14 +80,14 @@ def detect(cmd: str) -> list[str]:
         nudges.append(
             "`find` — use the Glob tool, or `fd` (faster, .gitignore-aware, sane defaults)."
         )
-    if not structured:
-        if RECURSIVE_GREP.search(cmd):
-            nudges.append(
-                "recursive grep over code — use the Grep tool or `rg` (respects .gitignore, "
-                "faster); for structural or multi-language patterns `sg` (ast-grep)."
-            )
-        elif PLAIN_GREP.match(cmd):
-            nudges.append("plain grep — prefer the Grep tool or `rg`.")
+    # Plain grep gets no message: rg showed no measured advantage over it, so a
+    # reminder would steer without a gain. The structural case is where a
+    # different tool answers a different question.
+    if not structured and RECURSIVE_GREP.search(cmd):
+        nudges.append(
+            "recursive grep over code — for structural patterns (calls, definitions, "
+            "syntax shapes) use `sg` (ast-grep)."
+        )
     return nudges
 
 
