@@ -20,13 +20,19 @@ Efficient CLI search tools for AI agents.
 
 | Task | Use | Instead of |
 |------|-----|------------|
-| Search text in code files | `rg` (ripgrep) | `grep`, `grep -r` |
+| Search text in code files | `rg` (ripgrep), or `grep` where it is ugrep | GNU `grep -r` |
 | Find files by name/path | `fd` | `find`, `ls -R` |
 | Structural/syntax-aware code search | `sg` (ast-grep) | regex hacks |
 | Apply rule packs (security/lint, taint) | `semgrep` | regex CI checks |
 | Search PDFs, Office docs, archives | `rga` (ripgrep-all) | manual extraction |
 | Count lines of code by language | `tokei` | `cloc`, `wc -l` |
 | Code stats with complexity metrics | `scc` | `cloc`, `tokei` |
+
+**`grep` or `rg`:** where `grep --version` names ugrep (the Claude Code
+agent shell wraps `grep` in ugrep), `grep -r` already skips files that
+`.gitignore` excludes, and `rg` showed no measured advantage: use either.
+Where `grep` is GNU grep, use `rg`: GNU `grep -r` also searches ignored and
+vendored directories.
 
 **Decision flow:** text → `rg` | structural → `sg` | rule packs →
 `semgrep` | filenames → `fd` | PDFs/archives → `rga` | LOC →

@@ -16,7 +16,7 @@ practices for searching codebases of any size.
 
 | Tool | Purpose | Replaces |
 |------|---------|----------|
-| [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`) | Ultra-fast text/regex search | `grep`, `grep -r` |
+| [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`) | Ultra-fast text/regex search | GNU `grep -r` |
 | [ast-grep](https://github.com/ast-grep/ast-grep) (`sg`) | Structural/syntax-aware code search | complex regex hacks |
 | [semgrep](https://semgrep.dev/docs) (`semgrep`) | Security/lint rules at scale with taint analysis | hand-rolled regex CI checks |
 | [fd](https://github.com/sharkdp/fd) (`fd`) | Fast file finder | `find` |
@@ -26,7 +26,7 @@ practices for searching codebases of any size.
 
 ## Key Principles
 
-- **Use `rg` instead of `grep`** for text search in source code
+- **Use `rg` instead of GNU `grep`** for text search in source code; where `grep --version` names ugrep, `grep` skips `.gitignore`d files too and either tool fits
 - **Use `fd` instead of `find`** for file discovery
 - **Use `rga` instead of `rg`** when searching non-code files (PDFs, Office docs, archives)
 - **Use `sg` instead of regex** when matching code structure
