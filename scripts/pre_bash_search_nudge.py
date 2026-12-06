@@ -18,8 +18,8 @@ Warn-only, and once per rule per session. The value sits in the first firing:
 it is read once and either changes the next command or has a deliberate reason
 not to — batching several searches into one call, or probing a scratch file.
 Firings 2..n change nothing and only cost the reader attention while scrolling
-(measured on the source machine: 23 firings of these three rules in a single
-session).
+(measured on the source machine: 23 firings of the three rules the hook had
+then, in a single session).
 
 Exit code is always 0; a hook that crashes must never block a shell.
 """

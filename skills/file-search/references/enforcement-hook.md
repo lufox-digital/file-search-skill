@@ -29,8 +29,8 @@ Each rule speaks **once per session**. The value sits in the first firing: it is
 read once and either changes the next command or has a deliberate reason not to
 — several searches batched into one call, or a probe against a scratch file.
 Firings 2..n change nothing and only cost the reader attention while scrolling
-(measured on the source machine: 23 firings of these three rules in one
-session).
+(measured on the source machine: 23 firings of the three rules the hook had
+then, in one session).
 
 ## What it deliberately stays out of
 
