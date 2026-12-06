@@ -21,8 +21,8 @@ HOOK = os.path.join(
 # (name, expected substring or None, command)
 CASES = [
     ("find nudgt auf Glob/fd", "fd", "find . -name '*.ts'"),
-    ("rekursives grep nudgt auf rg", "rg", "grep -rn TODO src/"),
-    ("einfaches grep nudgt", "Grep tool", "grep TODO notes.txt"),
+    ("rekursives grep nennt sg", "sg", "grep -rn TODO src/"),
+    ("einfaches grep nudgt nicht", None, "grep TODO notes.txt"),
     # A pipe into grep filters another command's output — that is not a search
     # over the tree and rg would not replace it.
     ("grep hinter einer Pipe nudgt nicht", None, "gh pr list | grep open"),
@@ -119,6 +119,22 @@ def main() -> int:
             print(
                 f"  {'OK  ' if ok else 'FEHL'} {name:44} erwartet={want!s:12} erhalten={got}"
             )
+
+        # The model reads the reminder only through additionalContext of a
+        # PreToolUse hook; systemMessage reaches the user alone.
+        try:
+            fired = json.loads(run("grep -rn A src/", f"{sid}-ctx"))
+            hso = fired.get("hookSpecificOutput") or {}
+            ok = hso.get("hookEventName") == "PreToolUse" and "sg" in str(
+                hso.get("additionalContext", "")
+            )
+        except ValueError:
+            ok = False
+        fails += 0 if ok else 1
+        print(
+            f"  {'OK  ' if ok else 'FEHL'} {'Hinweis erreicht das Modell':44} "
+            f"erwartet=True         erhalten={ok}"
+        )
 
         # A path without a Python loader is named in an ImportError, not
         # dereferenced as a missing spec.

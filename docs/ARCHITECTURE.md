@@ -46,11 +46,10 @@ Detailed guides for each tool:
 
 1. Parts that are data rather than commands are removed: bodies of quoted heredocs, and the values of `--body`, `--message`, `--notes`, `--description`, `--title`, `--comment`, `-m`, `-F` and `-f field=` options. A command that then starts with `echo` or `printf` gets no message.
 2. **`find`** at the start of the command → reminder to use the Glob tool or `fd`.
-3. **Recursive grep** (`grep -r`/`-R`, at the start or after `|`, `&` or `;`) → reminder to use the Grep tool or `rg`, and `sg` for structural patterns.
-4. **Plain grep** at the start of the command → reminder to prefer the Grep tool or `rg`.
-5. The grep rules stay silent when the command names a structured file (`.json`, `.jsonl`, `.yaml`, `.yml`, `.toml`, `.xml`, `.csv`, `.tsv`); those belong to the data-tools plugin's gate. A `grep` behind a pipe that is not recursive is output filtering and gets no message.
+3. **Recursive grep** (`grep -r`/`-R`, at the start or after `|`, `&` or `;`) → reminder to use `sg` (ast-grep) for structural patterns.
+4. Plain `grep` gets no message: `rg` showed no measured advantage over it. The recursive-grep rule stays silent when the command names a structured file (`.json`, `.jsonl`, `.yaml`, `.yml`, `.toml`, `.xml`, `.csv`, `.tsv`); those belong to the data-tools plugin's gate.
 
-**Output.** When a rule fires for the first time in a session, the script prints one JSON object with `systemMessage` (the reminders, prefixed `file-search:`) and `suppressOutput: true`; the command runs unchanged. Otherwise it prints nothing. The hook never denies a command. Every path exits 0.
+**Output.** When a rule fires for the first time in a session, the script prints one JSON object with `systemMessage` (the reminders, prefixed `file-search:`, shown to the user), the same text as `hookSpecificOutput.additionalContext` (read by the model) and `suppressOutput: true`; the command runs unchanged. Otherwise it prints nothing. The hook never denies a command. Every path exits 0.
 
 **State.** For the once-per-rule-per-session behaviour the script keeps a JSON list of hashes of the reminders already shown in `seen-<first 16 hex of SHA-256(session id)>.json` inside `file-search-hook-<uid>/` in the system temp directory (`tempfile.gettempdir()`). The script creates that directory with mode 0700 and, on POSIX systems, uses it only while it is a real directory owned by the user and closed to group and others, checked on a descriptor of the directory through which the state files are then opened and renamed; it opens the state file with `O_NOFOLLOW`. Windows offers neither check, and the per-user temp directory stands in for them there. The state is written through a new file that is renamed into place. Hashing the session id keeps the file name inside that directory whatever the payload contains. When there is no session id, the directory is not usable, or the file cannot be read or written, every reminder is shown; a state file whose content makes `set()` or `sorted()` fail (a number, `null`, a list of lists or of numbers) ends the run through the top-level guard, with exit 0 and no reminder. An object or a string is read as the set of its keys or characters, and the reminder is shown.
 
@@ -89,7 +88,7 @@ Agent proposes Bash command
 Claude Code ── JSON payload (stdin) ──▶ pre_bash_search_nudge.py
         ▲                                   │  reads/writes seen-state file in its
         │                                   │  own 0700 directory under the temp dir
-        └──── systemMessage or nothing (stdout), exit 0
+        └──── systemMessage + additionalContext or nothing (stdout), exit 0
 ```
 
 The skill content flows one way: the agent framework reads `SKILL.md` and the references from the installed plugin. Neither the skill content nor the hook sends data over the network. Of the repository tooling, only `scripts/verify-harness.sh` makes a network call: `gh api` to check whether the organisation's `.github` repository has a pull request template.

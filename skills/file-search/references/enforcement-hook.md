@@ -3,8 +3,8 @@
 
 # Enforcement Hook
 
-This skill's tool table — `rg` instead of `grep`, `fd` instead of `find`, `sg`
-for structural patterns — is an instruction, and instructions get skipped. The
+This skill's tool table — `fd` instead of `find`, `sg` for structural patterns —
+is an instruction, and instructions get skipped. The
 reminder that makes it stick **ships with this plugin**: `hooks/hooks.json`
 registers `scripts/pre_bash_search_nudge.py` as a `PreToolUse` hook on `Bash`.
 Installing the plugin installs it; there is no per-machine setup and no copy to
@@ -15,20 +15,22 @@ calls in a session while the dedicated Grep and Glob tools went unused.
 
 ## What it says, and how often
 
-Three rules, all **warn-only** — a shell search is never wrong enough to block:
+Two rules, both **warn-only** — a shell search is never wrong enough to block:
 
 | Command shape | Message |
 |---|---|
 | `find …` | use the Glob tool, or `fd` |
-| `grep -r` / `grep -R` | use the Grep tool or `rg`; `sg` for structural patterns |
-| `grep …` as the first command | prefer the Grep tool or `rg` |
+| `grep -r` / `grep -R` | for structural patterns use `sg` (ast-grep) |
+
+Plain `grep` gets no message: `rg` showed no measured advantage over it, so a
+reminder would steer the agent without a gain.
 
 Each rule speaks **once per session**. The value sits in the first firing: it is
 read once and either changes the next command or has a deliberate reason not to
 — several searches batched into one call, or a probe against a scratch file.
 Firings 2..n change nothing and only cost the reader attention while scrolling
-(measured on the source machine: 23 firings of these three rules in one
-session).
+(measured on the source machine: 23 firings of the three rules the hook had
+then, in one session).
 
 ## What it deliberately stays out of
 

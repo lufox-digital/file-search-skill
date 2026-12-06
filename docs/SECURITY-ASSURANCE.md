@@ -26,7 +26,7 @@ The skill has no server component and handles no user accounts or credentials.
 ## Actors and trust boundaries
 
 - **Agent → hook.** The command text in the payload is written by the AI agent, which may have been steered by content it read. The hook treats it as untrusted text: it matches regular expressions against it and does nothing else with it (`scripts/pre_bash_search_nudge.py`).
-- **Claude Code → hook.** The harness starts the hook with the command from `hooks/hooks.json` and passes the payload on stdin. The hook's output is a `systemMessage` that Claude Code displays; it contains only fixed reminder texts from the script, never text taken from the payload.
+- **Claude Code → hook.** The harness starts the hook with the command from `hooks/hooks.json` and passes the payload on stdin. The hook's output is a `systemMessage` that Claude Code displays and the same text as `additionalContext` that the model reads; it contains only fixed reminder texts from the script, never text taken from the payload.
 - **Hook → temp directory.** The state files live in `file-search-hook-<uid>/` under the system temp directory (`tempfile.gettempdir()`). The hook creates that directory with mode 0700. On POSIX systems it uses the directory only while it is a real directory owned by the user and closed to group and others; otherwise it keeps no state and shows every reminder. Windows has no `os.getuid` and no `O_NOFOLLOW`, so there the hook relies on the per-user temp directory (`%TEMP%`) instead of these checks. A state file's content only decides which reminders are suppressed as repeats.
 - **CI.** Workflows run on GitHub-hosted runners. Every workflow sets `permissions: {}` at the top level and grants each job only what its reusable workflow needs (`.github/workflows/*.yml`).
 
@@ -49,7 +49,7 @@ Which of these checks must pass before a pull request can merge is set in the br
 
 ## Secure design principles applied
 
-- **Economy of mechanism:** the hook is one Python file using only the standard library, with three rules and no configuration.
+- **Economy of mechanism:** the hook is one Python file using only the standard library, with two rules and no configuration.
 - **Least privilege:** the hook needs no credentials, opens no network connection and writes only its state files, in a directory private to the user; the CI workflows start from `permissions: {}`.
 - **Input treated as data:** the command is matched, never parsed into anything that runs, and the session id is hashed before it becomes part of a path.
 - **Fail-safe for the user's work:** the hook cannot deny a command, so a defect in it can at worst produce a wrong or missing reminder.

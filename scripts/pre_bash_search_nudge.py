@@ -8,8 +8,9 @@
 # ///
 """PreToolUse hook for Bash: point shell searches at the search tools.
 
-This skill's table — `rg` instead of `grep`/`grep -r`, `fd` instead of `find`,
-`sg` for structural patterns — is an instruction, and instructions get skipped.
+This skill's table — `fd` instead of `find`, `sg` for structural patterns — is
+an instruction, and instructions get skipped. Plain `grep` gets no reminder:
+`rg` showed no measured advantage over it.
 In the retro that produced this hook, Bash carried 63% of all tool calls while
 the dedicated Grep and Glob tools went unused.
 
@@ -17,8 +18,8 @@ Warn-only, and once per rule per session. The value sits in the first firing:
 it is read once and either changes the next command or has a deliberate reason
 not to — batching several searches into one call, or probing a scratch file.
 Firings 2..n change nothing and only cost the reader attention while scrolling
-(measured on the source machine: 23 firings of these three rules in a single
-session).
+(measured on the source machine: 23 firings of the three rules the hook had
+then, in a single session).
 
 Exit code is always 0; a hook that crashes must never block a shell.
 """
@@ -57,7 +58,6 @@ OPTION_VALUES = (
 ECHOES_TEXT = re.compile(r"^\s*(echo|printf)\b")
 
 RECURSIVE_GREP = re.compile(r"(^|[|&;])\s*grep\s+-[a-zA-Z]*[rR]")
-PLAIN_GREP = re.compile(r"^\s*grep\s")
 FIND = re.compile(r"^\s*find\s")
 
 
@@ -81,14 +81,14 @@ def detect(cmd: str) -> list[str]:
         nudges.append(
             "`find` — use the Glob tool, or `fd` (faster, .gitignore-aware, sane defaults)."
         )
-    if not structured:
-        if RECURSIVE_GREP.search(cmd):
-            nudges.append(
-                "recursive grep over code — use the Grep tool or `rg` (respects .gitignore, "
-                "faster); for structural or multi-language patterns `sg` (ast-grep)."
-            )
-        elif PLAIN_GREP.match(cmd):
-            nudges.append("plain grep — prefer the Grep tool or `rg`.")
+    # Plain grep gets no message: rg showed no measured advantage over it, so a
+    # reminder would steer without a gain. The structural case is where a
+    # different tool answers a different question.
+    if not structured and RECURSIVE_GREP.search(cmd):
+        nudges.append(
+            "recursive grep over code — for structural patterns (calls, definitions, "
+            "syntax shapes) use `sg` (ast-grep)."
+        )
     return nudges
 
 
@@ -245,12 +245,20 @@ def main() -> int:
 
     nudges = first_per_session(detect(cmd), payload)
     if nudges:
+        text = (
+            "file-search: " + " ".join(nudges) + " (warned once per rule per session)"
+        )
+        # systemMessage is shown to the user only; the model reads the reminder
+        # through additionalContext. With systemMessage alone the reminder never
+        # reached the model: 285 displays, 0 occurrences in model requests.
         print(
             json.dumps(
                 {
-                    "systemMessage": "file-search: "
-                    + " ".join(nudges)
-                    + " (warned once per rule per session)",
+                    "systemMessage": text,
+                    "hookSpecificOutput": {
+                        "hookEventName": "PreToolUse",
+                        "additionalContext": text,
+                    },
                     "suppressOutput": True,
                 }
             )
