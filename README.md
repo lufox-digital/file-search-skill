@@ -26,7 +26,7 @@ practices for searching codebases of any size.
 
 ## Key Principles
 
-- **Use `rg` instead of a plain `grep`** for text search in source code; where `type grep` shows a function that passes `--ignore-files` (the Claude Code agent shell), `grep` skips `.gitignore`d files too and either tool fits, except with options the function hands to the bare `grep` (`-z`, `-Z`, `--null` among them); with those, use `rg`
+- **Use `rg` instead of a plain `grep`** for text search in source code; where `type grep` shows a function that passes `--ignore-files` (the Claude Code agent shell), `grep` skips `.gitignore`d files too and either tool fits, except with options the function hands to the bare `grep` (`-z`, `-Z`, `--null` among them); with those, use `rg` (`rg --null` for `-Z`/`--null`, `rg --null-data` for `-z`)
 - **Use `fd` instead of `find`** for file discovery
 - **Use `rga` instead of `rg`** when searching non-code files (PDFs, Office docs, archives)
 - **Use `sg` instead of regex** when matching code structure

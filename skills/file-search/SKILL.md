@@ -33,7 +33,9 @@ function that runs ugrep with `--ignore-files`; there a `grep -r` skips
 files that `.gitignore` excludes, and `rg` showed no measured advantage, so
 either fits. The function hands some options (`-z`, `-Z`, `--null` among
 them) to the bare `grep`, which searches ignored and vendored directories.
-With those options, and in any other shell, use `rg`.
+With those options, and in any other shell, use `rg`
+(`rg --null` for `-Z`/`--null`, `rg --null-data` for `-z`; `rg -z` searches
+compressed files instead).
 
 **Decision flow:** text → `rg` | structural → `sg` | rule packs →
 `semgrep` | filenames → `fd` | PDFs/archives → `rga` | LOC →
