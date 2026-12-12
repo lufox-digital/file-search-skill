@@ -133,7 +133,7 @@ The components and the hook's data flow are described in [docs/ARCHITECTURE.md](
 
 ## Contributing
 
-Contributions follow the [Lufox contributing guide](https://github.com/lufox-digital/.github/blob/main/CONTRIBUTING.md). `pre-commit run --all-files` runs the Skill Validation linters locally; `pre-commit install --install-hooks` installs them as a commit hook, but pre-commit refuses while `core.hooksPath` is set, which `.envrc` does (it points git at `Build/hooks`). The local linters are stricter than CI: markdownlint checks every Markdown file (CI: the root files), and ShellCheck runs at its default `style` severity on every file pre-commit identifies as shell, `.envrc` and `Build/hooks/pre-push` included (CI: `error`, on `*.sh` files only).
+Contributions follow the [Lufox contributing guide](https://github.com/lufox-digital/.github/blob/main/CONTRIBUTING.md). `pre-commit run --all-files` runs the Skill Validation linters locally; `.envrc` installs them as a commit hook for direnv users; without direnv, `pre-commit install --install-hooks` does the same. The local linters are stricter than CI: markdownlint checks every Markdown file (CI: the root files), and ShellCheck runs at its default `style` severity on every file pre-commit identifies as shell, `.envrc` included (CI: `error`, on `*.sh` files only).
 
 ### Tests
 
