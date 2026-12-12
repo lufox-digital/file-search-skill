@@ -46,12 +46,12 @@ then, in one session).
 ## Verify
 
 ```bash
-H="$CLAUDE_PLUGIN_ROOT/scripts/pre_bash_search_nudge.py"   # or the plugin cache path
-echo '{"tool_name":"Bash","tool_input":{"command":"find . -name x"}}'    | uv run "$H"  # warns
-echo '{"tool_name":"Bash","tool_input":{"command":"rg TODO src/"}}'      | uv run "$H"  # silent
+# ${CLAUDE_PLUGIN_ROOT} is the plugin's directory (or the plugin cache path)
+PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_PLUGIN_ROOT}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" "${CLAUDE_PLUGIN_ROOT}/scripts/pre_bash_search_nudge.py" <<<'{"tool_name":"Bash","tool_input":{"command":"find . -name x"}}'  # warns
+PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_PLUGIN_ROOT}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" "${CLAUDE_PLUGIN_ROOT}/scripts/pre_bash_search_nudge.py" <<<'{"tool_name":"Bash","tool_input":{"command":"rg TODO src/"}}'  # silent
 ```
 
-The full case list runs as `uv run --python 3.11 python scripts/test_pre_bash_search_nudge.py`.
+The full case list runs as `PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_PLUGIN_ROOT}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" "${CLAUDE_PLUGIN_ROOT}/scripts/test_pre_bash_search_nudge.py"`.
 
 If nothing happens on a real `find .`, the plugin's hooks have not been picked
 up — open `/hooks` once, or restart the session.
