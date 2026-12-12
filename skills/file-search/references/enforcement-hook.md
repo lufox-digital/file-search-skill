@@ -46,7 +46,7 @@ then, in one session).
 ## Verify
 
 ```bash
-# ${CLAUDE_PLUGIN_ROOT} is the plugin's directory (or the plugin cache path)
+# ${CLAUDE_PLUGIN_ROOT} is the plugin's directory; in a checkout of this repository set it first: CLAUDE_PLUGIN_ROOT="$PWD"
 PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_PLUGIN_ROOT}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" "${CLAUDE_PLUGIN_ROOT}/scripts/pre_bash_search_nudge.py" <<<'{"tool_name":"Bash","tool_input":{"command":"find . -name x"}}'  # warns
 PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory "${CLAUDE_PLUGIN_ROOT}" ">=3.11") && env -u VIRTUAL_ENV -u CONDA_PREFIX uv run --python "$PY" "${CLAUDE_PLUGIN_ROOT}/scripts/pre_bash_search_nudge.py" <<<'{"tool_name":"Bash","tool_input":{"command":"rg TODO src/"}}'  # silent
 ```
