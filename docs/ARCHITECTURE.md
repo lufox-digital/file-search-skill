@@ -60,9 +60,8 @@ Detailed guides for each tool:
 ### Repository tooling
 
 - `scripts/test_pre_bash_search_nudge.py` — behavioural tests for the hook: it feeds each case to the script as a subprocess and compares the output. The Skill Tests workflow (`.github/workflows/tests.yml`) runs it.
-- `Build/Scripts/check-plugin-version.sh` — fails when the version in `.claude-plugin/plugin.json` differs from `metadata.version` in `SKILL.md`. `Build/hooks/pre-push` runs it; `.envrc` points `core.hooksPath` at `Build/hooks` for direnv users.
 - `scripts/verify-harness.sh` — checks AGENTS.md and the docs layout for agent-harness consistency.
-- `.pre-commit-config.yaml` — local hooks (whitespace, JSON/YAML syntax, skill validation, version parity, markdownlint, yamllint, actionlint, ruff, ShellCheck).
+- `.pre-commit-config.yaml` — local hooks (whitespace, JSON/YAML syntax, skill validation, version parity, markdownlint, yamllint, actionlint, ruff, ShellCheck). The version parity hook fails when the version in `.claude-plugin/plugin.json` differs from `metadata.version` in `SKILL.md`. `.envrc` installs the hooks for direnv users.
 
 ### CI Workflows (`.github/workflows/`)
 

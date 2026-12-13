@@ -21,9 +21,6 @@
 │       ├── code-metrics.md            # tokei/scc code statistics guide
 │       ├── remote-handoff.md          # When to hand off to remote tools
 │       └── enforcement-hook.md        # What the PreToolUse search nudge says and stays out of
-├── Build/
-│   ├── Scripts/check-plugin-version.sh # Version sync check (plugin.json ↔ SKILL.md)
-│   └── hooks/pre-push                  # Git pre-push hook
 ├── .github/workflows/                  # CI: lint, tests, eval-validate, security, harness-verify, template drift, release
 ├── composer.json                       # PHP package metadata
 ├── docs/
@@ -41,10 +38,10 @@
 ## Commands
 
 - `bash scripts/verify-harness.sh --format=text --status` — check harness maturity level
-- `bash Build/Scripts/check-plugin-version.sh` — verify plugin.json and SKILL.md versions match
+- `pre-commit run check-version-parity --all-files` — verify plugin.json and SKILL.md versions match
 - `uv run --python 3.11 python scripts/test_pre_bash_search_nudge.py` — run the hook's behavioural tests
 
-Git hooks are auto-configured via `.envrc` (`git config core.hooksPath Build/hooks`).
+Git hooks are auto-configured via `.envrc`, which runs `pre-commit install` for the hooks of `.pre-commit-config.yaml`.
 
 ## Rules
 
