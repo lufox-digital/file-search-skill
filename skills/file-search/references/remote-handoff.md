@@ -18,6 +18,17 @@ outside the repository, hand off to the appropriate tool or skill.
 | Upstream/fork differences | `git log`, `git diff`, `gh repo view` |
 | Live API responses, external services | WebFetch, Playwright |
 
+Two forums need their API, because a fetch of the page can be refused or empty:
+
+- **Stack Overflow** (also for a web search):
+  `https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=votes&site=stackoverflow&q=TERM`.
+  The result holds titles and ids. Read the answers with
+  `https://api.stackexchange.com/2.3/questions/ID/answers?site=stackoverflow&filter=withbody&pagesize=100`.
+  While the result says `"has_more": true`, read the next page with `&page=2`.
+- **talk.typo3.org** and every other Discourse forum: `/search.json?q=TERM`, and
+  `/t/ID.json` for a topic, with `.json` before a `?`. One answer holds 20 posts. Compare
+  with `posts_count`, and read the next ones with `/t/ID.json?page=2`.
+
 ---
 
 ## When to Hand Off

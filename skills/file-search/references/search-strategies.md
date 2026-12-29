@@ -72,6 +72,26 @@ rg 'pattern' -g '!vendor/' -g '!node_modules/' -g '!*.min.js' -g '!dist/'
 fd -e py -E __pycache__ -E .venv -E '*.pyc'
 ```
 
+Generated output also makes a count wrong, because a copy in `dist/`, `.cache/` or `temp/`
+looks like source. State which directories a count covers. Leave out the output of builds
+and tests before you count, unless the question is about this output.
+
+### Before you call something missing
+
+A `Makefile` with few targets usually includes others (`include Make/*.mk`). The same holds
+for `include:` in a CI file, `extends` in a Compose file and `import_playbook` in Ansible.
+Follow every include first, then say that a target, a rule or a variable does not exist.
+
+### Before a count leaves your hands
+
+- **When you count a wrong form, first run the pattern over an example of the right form.**
+  When it matches there too, the count says nothing. This happens when the pattern ends at
+  a part that the right and the wrong form share: `acme/` matches `acme/old-name` and
+  `acme/new-name`.
+- **Count the thing, not the lines that hold a part of it.** A count by line does not
+  measure how long a block is. Print the longest match and the one in the middle in full,
+  and check that both are what you count.
+
 ---
 
 ## 6. Batch & Parallelize Independent Queries
