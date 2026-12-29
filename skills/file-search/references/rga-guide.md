@@ -58,7 +58,7 @@ rga -l 'password' /shared/docs/
 
 rga requires adapters to process different file types:
 
-- **PDF**: `poppler` (pdftotext) — usually pre-installed on Linux
+- **PDF**: `poppler` (pdftotext) — not on every Linux, so run `command -v pdftotext` first
 - **Office (.docx, .xlsx, .pptx)**: built-in via `zip` + XML parsing
 - **Legacy Office (.doc, .xls)**: requires `libreoffice` or `catdoc`
 - **Archives**: requires standard tools (`tar`, `unzip`, etc.)
@@ -70,8 +70,11 @@ Without poppler and without root, read a single PDF through `pypdf` in a
 throwaway environment:
 
 ```bash
-uv run -q --no-project --with pypdf python3 -c "import sys, pypdf; print('\n'.join(p.extract_text() for p in pypdf.PdfReader(sys.argv[1]).pages))" file.pdf
+uv run -q --no-project --with pypdf python3 -I -c "import sys, pypdf; print('\n'.join(p.extract_text() for p in pypdf.PdfReader(sys.argv[1]).pages))" file.pdf
 ```
+
+`-I` keeps Python from loading a module that lies next to a file from elsewhere. For an
+image of a page, use `pypdfium2` with `pillow` in the same way.
 
 ---
 
