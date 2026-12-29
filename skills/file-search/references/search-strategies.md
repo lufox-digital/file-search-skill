@@ -73,8 +73,8 @@ fd -e py -E __pycache__ -E .venv -E '*.pyc'
 ```
 
 Generated output also makes a count wrong, because a copy in `dist/`, `.cache/` or `temp/`
-looks like source. State which directories a count covers, and leave out the output of
-builds and tests before you count.
+looks like source. State which directories a count covers. Leave out the output of builds
+and tests before you count, unless the question is about this output.
 
 ### Before you call something missing
 
